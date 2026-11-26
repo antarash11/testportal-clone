@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logowanie i rejestracja</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <h1>TestPortal</h1>
+
+  <h2>Logowanie</h2>
+  <form id="login-form">
+    <input name="email" type="email" placeholder="Adres e-mail" required>
+    <input name="password" type="password" placeholder="Hasło" required>
+    <button type="submit">Zaloguj się</button>
+  </form>
+
+  <h2>Rejestracja</h2>
+  <form id="register-form">
+    <input name="email" type="email" placeholder="Adres e-mail" required>
+    <input name="password" type="password" placeholder="Hasło" required>
+    <button type="submit">Zarejestruj się</button>
+  </form>
+
+  <p id="message"></p>
+  <script src="../js/auth.js"></script>
+</body>
+</html>
