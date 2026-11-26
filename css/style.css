@@ -1,20 +1,75 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+    color: #0f172a;
+}
+
+.auth-container {
+    width: 380px;
+    max-width: calc(100vw - 32px);
+}
+
+.auth-card {
+    padding: 26px;
+    margin-bottom: 16px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+h1, h2 {
+    margin: 0 0 18px;
+    text-align: center;
+}
+
+form {
+    display: grid;
+    gap: 12px;
+}
+
 :root {
     color-scheme: light;
 }
 
-body{
-    color: black;
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    color: #0f172a;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-input[type="email"], input[type="password"] {
-    border: 1px solid #ccc;
-    padding: 5px;
-    width: 200px;
-    color: black;
-    background: white;
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
 button {
-    color: black;
-    background: #eee;
+    padding: 11px;
+    font: 600 15px/1.2 inherit;
+    color: #fff;
+    background: #2563eb;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #1d4ed8;
 }
