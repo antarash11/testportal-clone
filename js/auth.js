@@ -24,5 +24,9 @@ document.querySelector("#login-form").addEventListener("submit", (event) => {
   const users = JSON.parse(localStorage.getItem("users") || "[]");
   const user = users.find((item) => item.email === email && item.password === form.password.value);
 
-  message.textContent = user ? "Zalogowano pomyślnie." : "Nieprawidłowy e-mail lub hasło.";
+  if (user) {
+    window.location.href = "dashboard.html";
+  } else {
+    message.textContent = "Nieprawidłowy e-mail lub hasło.";
+  }
 });
