@@ -5,9 +5,9 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: Arial, sans-serif;
-  background: #eef2f5;
-  color: #222;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f6f8;
+  color: #263238;
 }
 
 input,
@@ -19,23 +19,35 @@ button {
 input,
 textarea {
   width: 100%;
-  padding: 9px;
-  border: 1px solid #bbb;
-  border-radius: 4px;
+  padding: 10px 11px;
+  border: 1px solid #ccd4da;
+  border-radius: 7px;
   background: white;
+  color: #263238;
 }
 
 button {
-  padding: 9px 12px;
+  padding: 10px 14px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 7px;
   background: #2878bd;
   color: white;
   cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
 }
 
 button:hover {
   background: #1d639e;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+input:focus,
+textarea:focus {
+  border-color: #2878bd;
+  outline: 3px solid #dbeaf4;
 }
 
 textarea {
@@ -55,10 +67,11 @@ textarea {
 
 .auth-card {
   margin-bottom: 15px;
-  padding: 18px;
+  padding: 20px;
   background: white;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+  border: 1px solid #dfe5ea;
+  border-radius: 9px;
+  box-shadow: 0 5px 18px rgba(38, 50, 56, 0.07);
 }
 
 .auth-card h2 {
@@ -88,7 +101,8 @@ textarea {
   height: 100vh;
   padding: 20px;
   background: #fff;
-  border-right: 1px solid #ddd;
+  border-right: 1px solid #dde3e7;
+  box-shadow: 2px 0 12px rgba(38, 50, 56, 0.03);
 }
 
 .dashboard-brand {
@@ -108,12 +122,13 @@ textarea {
   padding: 10px;
   color: #333;
   text-decoration: none;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .dashboard-nav-link:hover,
 .dashboard-nav-link.active {
-  background: #ddeaf4;
+  background: #e5f0f7;
+  color: #1d639e;
 }
 
 .sidebar-account {
@@ -148,7 +163,7 @@ textarea {
   width: calc(100% - 220px);
   max-width: 1100px;
   margin-left: 220px;
-  padding: 30px;
+  padding: 32px;
 }
 
 .dashboard-header {
@@ -161,6 +176,7 @@ textarea {
 .dashboard-header h1 {
   margin: 0;
   font-size: 27px;
+  letter-spacing: -0.3px;
 }
 
 .welcome-message {
@@ -169,10 +185,11 @@ textarea {
 
 .dashboard-section {
   margin-bottom: 20px;
-  padding: 20px;
+  padding: 22px;
   background: white;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+  border: 1px solid #dfe5ea;
+  border-radius: 9px;
+  box-shadow: 0 4px 14px rgba(38, 50, 56, 0.04);
 }
 
 .section-heading {
@@ -203,7 +220,7 @@ textarea {
 .test-count {
   height: fit-content;
   padding: 5px 8px;
-  background: #eee;
+  background: #edf1f3;
   border-radius: 10px;
   font-size: 13px;
 }
@@ -218,9 +235,15 @@ textarea {
   display: flex;
   flex-direction: column;
   min-height: 170px;
-  padding: 14px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  padding: 16px;
+  border: 1px solid #d5dde2;
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.test-card:hover {
+  border-color: #b8cbd8;
+  box-shadow: 0 5px 14px rgba(38, 50, 56, 0.07);
 }
 
 .test-card h3 {
@@ -263,9 +286,9 @@ textarea {
   padding: 25px;
   text-align: center;
   color: #666;
-  background: #f7f7f7;
-  border: 1px dashed #bbb;
-  border-radius: 5px;
+  background: #f8fafb;
+  border: 1px dashed #bcc7cd;
+  border-radius: 7px;
 }
 
 .empty-icon {
@@ -274,10 +297,10 @@ textarea {
 
 .selected-test {
   margin-top: 15px;
-  padding: 12px;
-  background: #edf5ea;
-  border: 1px solid #c6dabc;
-  border-radius: 5px;
+  padding: 14px;
+  background: #edf6ec;
+  border: 1px solid #bdd5b7;
+  border-radius: 7px;
 }
 
 .selected-test h3 {
@@ -309,9 +332,9 @@ textarea {
 
 .quiz-question {
   margin-bottom: 12px;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  padding: 14px;
+  border: 1px solid #d5dde2;
+  border-radius: 7px;
 }
 
 .quiz-question legend {
@@ -374,10 +397,10 @@ textarea {
   display: grid;
   gap: 8px;
   margin-top: 10px;
-  padding: 12px;
-  background: #f7f7f7;
-  border: 1px solid #ddd;
-  border-radius: 5px;
+  padding: 14px;
+  background: #f8fafb;
+  border: 1px solid #dfe5ea;
+  border-radius: 7px;
 }
 
 .question-editor-heading,
@@ -441,13 +464,13 @@ table {
 th,
 td {
   padding: 8px;
-  border: 1px solid #ccc;
+  border: 1px solid #d5dde2;
   text-align: left;
   font-size: 13px;
 }
 
 th {
-  background: #eee;
+  background: #edf1f3;
 }
 
 .submitted-tests {
@@ -456,9 +479,9 @@ th {
 }
 
 .submission-card {
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+  padding: 14px;
+  border: 1px solid #d5dde2;
+  border-radius: 7px;
 }
 
 .submission-heading {
