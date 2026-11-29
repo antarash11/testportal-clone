@@ -3,17 +3,145 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard — TestPortal</title>
+  <title>TestPortal</title>
+  <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
-  <h1>TestPortal</h1>
-  <h2>Dashboard</h2>
-  <p id="welcome"></p>
-  <section id="admin-panel" hidden>
-    <h3>Panel administratora</h3>
-    <p>Funkcje administracyjne będą dostępne wkrótce.</p>
-  </section>
-  <button id="logout" type="button">Wyloguj się</button>
+<body class="dashboard-page">
+  <aside class="dashboard-sidebar">
+    <a class="dashboard-brand" href="dashboard.html">TestPortal</a>
+    <nav class="dashboard-nav" aria-label="Nawigacja główna">
+      <a class="dashboard-nav-link active" href="#tests">Testy</a>
+      <a class="dashboard-nav-link" href="#my-results-panel">Moje wyniki</a>
+      <a class="dashboard-nav-link" id="admin-nav-link" href="#admin-panel" hidden>Dodaj test</a>
+      <a class="dashboard-nav-link" id="results-nav-link" href="#results-panel" hidden>Wyniki klas</a>
+    </nav>
+    <div class="sidebar-account">
+      <div class="account-details">
+        <strong id="sidebar-username"></strong>
+        <span id="sidebar-role"></span>
+      </div>
+      <button class="logout-button" id="logout" type="button" aria-label="Wyloguj się">↗</button>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">PRZESTRZEŃ TESTÓW</p>
+        <h1>Twoje testy</h1>
+      </div>
+      <p class="welcome-message" id="welcome"></p>
+    </header>
+
+    <section class="dashboard-section" id="tests">
+      <div class="section-heading">
+        <div>
+          <h2>Wybierz test</h2>
+          <p>Wybierz test udostępniony na tej przeglądarce przez administratora.</p>
+        </div>
+        <span class="test-count" id="test-count">0 testów</span>
+      </div>
+      <div class="test-grid" id="test-list"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <span class="empty-icon" aria-hidden="true">✳</span>
+        <h3>Nie ma jeszcze żadnych testów</h3>
+        <p>Gdy administrator doda test, pojawi się on tutaj.</p>
+      </div>
+      <section class="selected-test" id="selected-test" aria-live="polite" hidden>
+        <span class="selected-indicator" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">WYBRANY TEST</p>
+          <h3 id="selected-test-title"></h3>
+          <p id="selected-test-description"></p>
+        </div>
+      </section>
+      <section class="quiz-section" id="quiz-section" hidden>
+        <form id="quiz-form">
+          <div class="student-details">
+            <label for="student-class">Twoja klasa</label>
+            <input id="student-class" name="className" type="text" placeholder="Np. 7A" maxlength="40" required>
+          </div>
+          <div id="quiz-questions"></div>
+          <div class="form-footer">
+            <p id="quiz-result" role="status" aria-live="polite"></p>
+            <button type="submit">Zakończ test</button>
+          </div>
+        </form>
+      </section>
+    </section>
+
+    <section class="dashboard-section" id="my-results-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TWOJA HISTORIA</p>
+          <h2>Moje oddane testy</h2>
+          <p>Wyniki i odpowiedzi z testów, które zostały przez Ciebie wysłane.</p>
+        </div>
+      </div>
+      <div class="submitted-tests" id="my-submissions"></div>
+      <div class="empty-state" id="empty-submissions" hidden>
+        <h3>Nie masz jeszcze oddanych testów</h3>
+        <p>Po wysłaniu testu jego wynik pojawi się tutaj.</p>
+      </div>
+    </section>
+
+    <section class="dashboard-section admin-section" id="admin-panel" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">TYLKO DLA ADMINISTRATORA</p>
+          <h2>Dodaj test</h2>
+          <p>Nowy test będzie widoczny dla kont używanych w tej przeglądarce.</p>
+        </div>
+      </div>
+      <form class="test-form" id="create-test-form">
+        <label for="test-title">Nazwa testu</label>
+        <input id="test-title" name="title" type="text" placeholder="Np. Podstawy matematyki" required maxlength="100">
+        <label for="test-description">Opis</label>
+        <textarea id="test-description" name="description" rows="3" placeholder="Krótko opisz test" required maxlength="500"></textarea>
+        <div class="questions-heading">
+          <div>
+            <h3>Pytania</h3>
+            <p>Dodaj dowolną liczbę pytań. Każde pytanie może mieć 2–3 odpowiedzi.</p>
+          </div>
+          <button class="secondary-button" id="add-question-button" type="button">Dodaj pytanie</button>
+        </div>
+        <div id="question-editors"></div>
+        <div class="form-footer">
+          <p id="admin-message" role="status" aria-live="polite"></p>
+          <button type="submit">Dodaj test</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="dashboard-section admin-section" id="results-panel" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PODSUMOWANIE</p>
+          <h2>Wyniki uczniów</h2>
+          <p>Wyniki zebrane według klasy oraz poszczególnych uczniów.</p>
+        </div>
+      </div>
+      <h3 class="results-subheading">Wyniki klas</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Klasa</th><th>Liczba podejść</th><th>Poprawne odpowiedzi</th></tr>
+          </thead>
+          <tbody id="class-results"></tbody>
+        </table>
+      </div>
+      <h3 class="results-subheading">Wyniki uczniów</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Uczeń</th><th>Klasa</th><th>Test</th><th>Poprawne</th><th>Odpowiedzi</th></tr>
+          </thead>
+          <tbody id="student-results"></tbody>
+        </table>
+      </div>
+      <p class="empty-results" id="empty-results" hidden>Nie ma jeszcze zapisanych wyników.</p>
+    </section>
+  </main>
   <script src="../js/dashboard.js"></script>
 </body>
 </html>
